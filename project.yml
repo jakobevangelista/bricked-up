@@ -1,0 +1,71 @@
+name: NFCBrick
+options:
+  bundleIdPrefix: com.plusev
+  deploymentTarget:
+    iOS: '18.0'
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    DEVELOPMENT_TEAM: W6MVZPAS4Y
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: '1'
+    IPHONEOS_DEPLOYMENT_TARGET: '18.0'
+    MARKETING_VERSION: '1.0.0'
+    CURRENT_PROJECT_VERSION: '1'
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  NFCBrick:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.plusev.nfcbrick
+        INFOPLIST_FILE: Config/NFCBrick-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/NFCBrick.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+    dependencies:
+      - target: NFCBrickMonitor
+        embed: true
+      - target: NFCBrickShield
+        embed: true
+
+  NFCBrickMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: MonitorExtension
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.plusev.nfcbrick.monitor
+        INFOPLIST_FILE: Config/NFCBrickMonitor-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/NFCBrickExtension.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+
+  NFCBrickShield:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShieldExtension
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.plusev.nfcbrick.shield
+        INFOPLIST_FILE: Config/NFCBrickShield-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/NFCBrickExtension.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+
+schemes:
+  NFCBrick:
+    build:
+      targets:
+        NFCBrick: all
